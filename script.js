@@ -1,29 +1,9 @@
 /* ============================================================
    VASANTH A — Portfolio JS
-   Scroll reveal · Mobile nav · Incident board · Lightbox · Contact
+   Mobile nav · Incident board · Lightbox · Contact
    ============================================================ */
 
 'use strict';
-
-/* ── Reduced motion check ── */
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ── Scroll reveal ── */
-if (!prefersReducedMotion) {
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-} else {
-  // Immediately make everything visible for reduced-motion users
-  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-}
 
 /* ── Mobile nav ── */
 (function () {
@@ -79,7 +59,7 @@ if (!prefersReducedMotion) {
 (function () {
   const sections = document.querySelectorAll('section[id]');
   const links    = document.querySelectorAll('.nav-links a');
-  if (!sections.length || !links.length) return;
+  if (!sections.length || !links.length || !('IntersectionObserver' in window)) return;
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -134,36 +114,43 @@ if (!prefersReducedMotion) {
   const lightbox  = document.getElementById('lightbox');
   const lbImg     = document.getElementById('lightbox-img');
   const lbClose   = document.getElementById('lightbox-close');
-  if (!lightbox || !lbImg) return;
+  if (!lightbox || !lbImg || !lbClose || typeof lightbox.showModal !== 'function') return;
 
-  const open = (src, alt) => {
-    lbImg.src = src;
-    lbImg.alt = alt || '';
-    lightbox.classList.add('active');
-    document.body.style.overflow = 'hidden';
+  let opener;
+  const open = (visual, img) => {
+    opener = visual;
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    lightbox.showModal();
+    document.body.classList.add('lightbox-open');
     lbClose.focus();
   };
 
-  const close = () => {
-    lightbox.classList.remove('active');
-    document.body.style.overflow = '';
-    lbImg.src = '';
-  };
-
-  // Trigger on cs-visual clicks
   document.querySelectorAll('.cs-visual').forEach(visual => {
     const img = visual.querySelector('img');
     if (!img) return;
 
-    visual.addEventListener('click', () => open(img.src, img.alt));
+    visual.addEventListener('click', () => open(visual, img));
     visual.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img.src, img.alt); }
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open(visual, img);
+      }
     });
   });
 
-  lbClose.addEventListener('click', close);
-  lightbox.addEventListener('click', e => { if (e.target === lightbox) close(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  lbClose.addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) lightbox.close();
+  });
+  lightbox.addEventListener('close', () => {
+    if (lightbox.open) return;
+
+    document.body.classList.remove('lightbox-open');
+    lbImg.removeAttribute('src');
+    opener?.focus({ preventScroll: true });
+    opener = null;
+  });
 })();
 
 /* ── Email copy ── */
@@ -201,14 +188,16 @@ if (!prefersReducedMotion) {
     e.preventDefault();
 
     const btn = form.querySelector('.btn-submit');
+    if (btn.disabled) return;
+
     const orig = btn.textContent;
     btn.textContent = 'Sending…';
     btn.disabled = true;
     status.textContent = '';
 
     try {
-      const res = await fetch('https://formspree.io/f/xaeyyrdn', {
-        method: 'POST',
+      const res = await fetch(form.action, {
+        method: form.method,
         body: new FormData(form),
         headers: { Accept: 'application/json' }
       });
@@ -217,13 +206,13 @@ if (!prefersReducedMotion) {
         form.reset();
         status.textContent = 'Message sent — I\'ll reply soon.';
         status.style.color = 'var(--green)';
-        btn.textContent = 'Sent';
       } else {
         throw new Error('non-ok');
       }
     } catch (_) {
       status.textContent = 'Something went wrong. Email me directly.';
       status.style.color = 'var(--red)';
+    } finally {
       btn.textContent = orig;
       btn.disabled = false;
     }

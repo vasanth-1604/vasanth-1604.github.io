@@ -15,21 +15,17 @@ Personal portfolio website built with HTML, Vanilla CSS, and JavaScript.
 
 Just open `index.html` in a browser. No build step required.
 
-## Assets Required
+## Assets
 
-Place in `assets/` before deploying:
-- `resume.pdf` — your resume PDF
-- `votesecure.png` — VoteSecure project screenshot
-- (Project screenshots from ML Platform and AWS Platform are already copied)
+The site uses the project screenshots and current DevOps resume in the assets folder.
+The download links point to assets/Vasanth_A_DevOps_Resume.pdf.
 
-## Deployment (GitHub Pages)
+## Hosting
 
-1. Push this folder to a repo named `vasanth1602.github.io`
-2. Go to Settings → Pages → Source: Deploy from branch `main`, folder `/root`
-3. Site goes live at `https://vasanth1602.github.io`
+GitHub Pages serves the site from the root of main. CNAME specifies the custom domain.
 
 ## Projects Featured
 
-1. [ML Deployment Platform](https://github.com/Vasanth1602/ML-Deployment-Platform)
+1. [VoteSecure DevOps Journey](https://github.com/Vasanth1602/votesecure-devops-journey)
 2. [AWS DevOps Platform](https://github.com/Vasanth1602/aws-devops-platform)
-3. [VoteSecure DevOps Journey](https://github.com/Vasanth1602/votesecure-devops-journey)
+3. [ML Deployment Platform](https://github.com/Vasanth1602/ML-Deployment-Platform)
