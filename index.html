@@ -24,6 +24,17 @@
   <meta name="twitter:title" content="Vasanth A — DevOps & Cloud Engineer" />
   <meta name="twitter:description" content="AWS · Terraform · Docker · GitHub Actions · DevSecOps" />
 
+  <script>
+    // Restore the chosen palette before styles load.
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch {
+      // Storage can be unavailable in private browsing.
+    }
+  </script>
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,14 +42,14 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=studio-5" />
 </head>
 
 <body>
 
   <!-- ═══════════════════════════ NAV ═══════════════════════════ -->
-  <nav role="navigation" aria-label="Main navigation">
-    <div class="nav-logo">vasanth<span>.dev</span></div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="nav-logo" href="#hero">Vasanth A.</a>
 
     <ul class="nav-links" role="list">
       <li><a href="#projects">Projects</a></li>
@@ -48,8 +59,18 @@
       <li><a href="#contact" class="nav-cta">Contact</a></li>
     </ul>
 
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile">
-      <span></span><span></span><span></span>
+    <button type="button" class="theme-toggle" aria-label="Switch to light mode" hidden>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="sun">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+        </g>
+        <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+      </svg>
+    </button>
+    <button type="button" class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-mobile">
+      Menu
     </button>
   </nav>
 
@@ -67,40 +88,37 @@
   <main>
   <section id="hero" aria-label="Introduction">
     <div class="hero-inner">
-      <div class="hero-eyebrow">Open to DevOps and Cloud roles</div>
-
-      <h1 class="hero-name">
-        Vasanth A<span class="dim">.</span>
-      </h1>
-
-      <div class="hero-role">DevOps &amp; Cloud Engineer</div>
-
-      <p class="hero-statement">
-        I build infrastructure, automate delivery,<br>
-        and <strong>investigate what happens when systems fail</strong>.
-      </p>
-
-      <div class="hero-stack">
-        <span class="tag tag--blue">AWS</span>
-        <span class="tag">Terraform</span>
-        <span class="tag">Docker</span>
-        <span class="tag">GitHub Actions</span>
-        <span class="tag">Jenkins</span>
-        <span class="tag tag--amber">DevSecOps</span>
+      <div class="hero-profile">
+        <h1 class="hero-name">Vasanth A.</h1>
+        <p class="hero-role">DevOps &amp; Cloud Engineer</p>
+        <p class="hero-statement">I build infrastructure, automate delivery, and investigate what happens when systems fail.</p>
+        <div class="hero-actions">
+          <a href="assets/Vasanth_A_DevOps_Resume.pdf" class="btn btn--primary" id="hero-resume" download>Download résumé <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/Vasanth1602" class="btn btn--outline" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn--primary" id="hero-view-work">View Projects</a>
-        <a href="assets/Vasanth_A_DevOps_Resume.pdf" class="btn btn--outline" id="hero-resume" download>Resume ↓</a>
-        <a href="https://github.com/Vasanth1602" class="btn btn--outline" id="hero-github" target="_blank"
-          rel="noopener noreferrer">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path
-              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-          </svg>
-          GitHub
+      <nav class="project-index" aria-labelledby="project-index-heading">
+        <div class="topology" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h2 id="project-index-heading">Project index</h2>
+        <a class="index-entry" id="hero-view-work" href="#project-votesecure">
+          <span class="index-topic">Reliability</span>
+          <strong>VoteSecure</strong>
+          <span class="index-result">Six simulated incidents documented</span>
+          <span class="index-arrow" aria-hidden="true">↘</span>
         </a>
-      </div>
+        <a class="index-entry" href="#project-aws">
+          <span class="index-topic">Cloud infrastructure</span>
+          <strong>AWS DevOps Platform</strong>
+          <span class="index-result">417 ms p95 in the final k6 test</span>
+          <span class="index-arrow" aria-hidden="true">↘</span>
+        </a>
+        <a class="index-entry" href="#project-ml">
+          <span class="index-topic">Deployment automation</span>
+          <strong>ML Deployment Platform</strong>
+          <span class="index-result">GitHub URL to verified EC2 deployment</span>
+          <span class="index-arrow" aria-hidden="true">↘</span>
+        </a>
+      </nav>
     </div>
   </section>
 
@@ -108,37 +126,107 @@
   <section id="projects">
     <div class="container">
       <div class="section-header">
-        <div class="section-label">// Projects</div>
         <h2 class="section-title">Featured Projects</h2>
       </div>
 
       <div class="case-study" id="project-votesecure">
-        <div class="case-preview">
-          <div class="case-preview-copy">
-            <div class="cs-header">
-              <span class="cs-number">01</span>
-              <h3 class="cs-title">VoteSecure — DevOps Journey</h3>
-            </div>
-            <p class="cs-problem">Six simulated failures across Docker, NGINX, and GitHub Actions, documented from
-              first symptom through root cause, fix, and verification.</p>
+        <div class="vote-intro">
+          <h3>VoteSecure</h3>
+          <p>Six simulated failures across Docker, NGINX, and GitHub Actions, documented from first
+            symptom through root cause, fix, and verification.</p>
+          <a href="https://github.com/Vasanth1602/votesecure-devops-journey/tree/main/docs/incidents" target="_blank" rel="noopener noreferrer">All six reports</a>
+        </div>
 
-            <div class="cs-links case-evidence">
-              <a href="https://github.com/Vasanth1602/votesecure-devops-journey/blob/main/docs/incidents/INC-003-nginx-websocket-upgrade-failure.md" class="btn btn--outline" target="_blank" rel="noopener noreferrer">WebSocket incident</a>
-              <a href="https://github.com/Vasanth1602/votesecure-devops-journey/blob/main/docs/incidents/INC-006-ci-pipeline-never-starts-wrong-trigger.md" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Silent CI incident</a>
-              <a href="https://github.com/Vasanth1602/votesecure-devops-journey/tree/main/docs/incidents" class="btn btn--outline" target="_blank" rel="noopener noreferrer">All six reports</a>
-              <a href="https://github.com/Vasanth1602/votesecure-devops-journey" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Repository</a>
+        <div class="incident-viewer" id="incident-viewer" aria-labelledby="incident-viewer-heading">
+          <h4 id="incident-viewer-heading" class="viewer-heading">Incident viewer</h4>
+
+          <div class="viewer-layout">
+            <div class="viewer-controls" data-incident-tabs hidden>
+              <button type="button" id="viewer-tab-websocket" data-incident-panel="viewer-websocket">
+                <span class="viewer-incident-id">INC-003</span>
+                WebSocket failure
+              </button>
+              <button type="button" id="viewer-tab-ci" data-incident-panel="viewer-ci">
+                <span class="viewer-incident-id">INC-006</span>
+                Silent CI failure
+              </button>
             </div>
-          </div>
-          <div class="cs-visual" id="vote-img" role="button" tabindex="0"
-            aria-label="Expand VoteSecure architecture diagram">
-            <img src="assets/votesecure.png" width="1024" height="1536"
-              alt="VoteSecure architecture diagram — Browser to NGINX to FastAPI to PostgreSQL and Redis"
-              loading="lazy" style="filter:brightness(0.88) contrast(1.05);" />
-            <div class="cs-visual-caption">Architecture — Browser → NGINX → FastAPI → PostgreSQL + Redis</div>
+
+            <div class="viewer-reports">
+              <section class="viewer-report" id="viewer-websocket" aria-label="INC-003 WebSocket upgrade failure">
+                <h5>WebSocket upgrade failure</h5>
+                <fieldset class="trace">
+                  <legend>Simulated request path</legend>
+                  <input type="radio" name="websocket" id="websocket-fault" checked>
+                  <label for="websocket-fault">Failure</label>
+                  <input type="radio" name="websocket" class="restored" id="websocket-fix">
+                  <label for="websocket-fix">After fix</label>
+                  <div class="trace-path" aria-hidden="true">
+                    <span>Browser</span><span>NGINX</span><span>FastAPI</span>
+                  </div>
+                  <div class="trace-result" aria-live="polite">
+                    <p>Upgrade headers dropped. Live results froze.</p>
+                    <p>Upgrade headers forwarded. Live results resumed.</p>
+                  </div>
+                </fieldset>
+                <dl>
+                  <dt>Symptom</dt>
+                  <dd>Live results stopped updating while the rest of the app still worked.</dd>
+                  <dt>Root cause</dt>
+                  <dd>NGINX stripped the WebSocket upgrade headers before forwarding the request.</dd>
+                  <dt>Fix</dt>
+                  <dd>Restored the WebSocket proxy settings and verified that live results updated again.</dd>
+                </dl>
+                <a href="https://github.com/Vasanth1602/votesecure-devops-journey/blob/main/docs/incidents/INC-003-nginx-websocket-upgrade-failure.md"
+                  target="_blank" rel="noopener noreferrer">Read full incident</a>
+              </section>
+
+              <section class="viewer-report" id="viewer-ci" aria-label="INC-006 CI workflow never triggered">
+                <h5>CI workflow never triggered</h5>
+                <fieldset class="trace">
+                  <legend>Simulated request path</legend>
+                  <input type="radio" name="ci" id="ci-fault" checked>
+                  <label for="ci-fault">Failure</label>
+                  <input type="radio" name="ci" class="restored" id="ci-fix">
+                  <label for="ci-fix">After fix</label>
+                  <div class="trace-path" aria-hidden="true">
+                    <span>Pull request</span><span>Branch filter</span><span>CI checks</span>
+                  </div>
+                  <div class="trace-result" aria-live="polite">
+                    <p>The filter expected production. Checks never started.</p>
+                    <p>The filter matched main. Checks ran again.</p>
+                  </div>
+                </fieldset>
+                <dl>
+                  <dt>Symptom</dt>
+                  <dd>A pull request appeared ready to merge without any CI checks.</dd>
+                  <dt>Root cause</dt>
+                  <dd>The workflow targeted a nonexistent <code>production</code> branch.</dd>
+                  <dt>Fix</dt>
+                  <dd>Restored the workflow trigger to <code>main</code> and verified that CI ran again.</dd>
+                </dl>
+                <a href="https://github.com/Vasanth1602/votesecure-devops-journey/blob/main/docs/incidents/INC-006-ci-pipeline-never-starts-wrong-trigger.md"
+                  target="_blank" rel="noopener noreferrer">Read full incident</a>
+              </section>
+            </div>
+
+            <figure class="viewer-architecture">
+              <figcaption>
+                <span>Architecture</span>
+                <a href="assets/votesecure.png" data-lightbox="vote-img">Full diagram</a>
+              </figcaption>
+              <img id="vote-img" src="assets/votesecure.webp" width="768" height="1152" loading="lazy"
+                alt="VoteSecure architecture diagram showing the browser, NGINX, FastAPI, PostgreSQL, and Redis" />
+            </figure>
           </div>
         </div>
+
+        <div class="vote-more">
+          <a href="https://github.com/Vasanth1602/votesecure-devops-journey" target="_blank" rel="noopener noreferrer">VoteSecure repository</a>
+        </div>
+
         <details class="case-details">
-          <summary>Architecture, CI, and incident board</summary>
+          <summary>Project phases, CI, and all six incidents</summary>
           <div class="case-details-body">
             <div>
               <div class="cs-content">
@@ -426,48 +514,49 @@
       </div>
 
       <div class="case-study" id="project-aws">
-        <div class="case-preview">
-          <div class="case-preview-copy">
-            <div class="cs-header">
-              <span class="cs-number">02</span>
-              <h3 class="cs-title">AWS DevOps Platform</h3>
-            </div>
-            <p class="cs-problem">Provisioned AWS infrastructure with Terraform, shipped a containerized Flask API to
-              EC2 through GitHub Actions, and monitored it with CloudWatch.</p>
+        <header class="project-heading">
+          <h3>AWS DevOps Platform</h3>
+          <p>Provisioned AWS infrastructure with Terraform, shipped a containerized Flask API to EC2 through
+            GitHub Actions, and monitored it with CloudWatch.</p>
+        </header>
 
-            <!-- k6 load test results — full width for visual weight -->
-            <div class="cs-metrics-strip">
-              <div class="cs-metrics-strip-item">
-                <div class="cs-metrics-strip-value green">0.00%</div>
-                <div class="cs-metrics-strip-label">HTTP errors</div>
-              </div>
-              <div class="cs-metrics-strip-item">
-                <div class="cs-metrics-strip-value">1,470</div>
-                <div class="cs-metrics-strip-label">requests sent</div>
-              </div>
-              <div class="cs-metrics-strip-item">
-                <div class="cs-metrics-strip-value">20</div>
-                <div class="cs-metrics-strip-label">virtual users</div>
-              </div>
-              <div class="cs-metrics-strip-item">
-                <div class="cs-metrics-strip-value blue">417 ms</div>
-                <div class="cs-metrics-strip-label">p95 latency</div>
-              </div>
+        <div class="aws-showcase">
+          <figure class="benchmark" aria-labelledby="aws-benchmark-heading">
+            <figcaption id="aws-benchmark-heading">k6 load tests</figcaption>
+            <div class="benchmark-latency">
+              <strong>417<span> ms</span></strong>
+              <span class="benchmark-label">p95 response time · final run</span>
             </div>
+            <div class="latency-chart">
+              <div class="chart-label"><span>Earlier run · 1,182 requests</span><strong>1.46 s</strong></div>
+              <div class="latency-track" aria-hidden="true"><i style="--bar: 97.33%"></i></div>
+              <div class="chart-label"><span>Final run · 1,470 requests</span><strong>417 ms</strong></div>
+              <div class="latency-track final-run" aria-hidden="true"><i style="--bar: 27.8%"></i></div>
+              <p>500 ms target</p>
+            </div>
+            <dl class="benchmark-stats">
+              <div><dt>HTTP errors</dt><dd>0.00%</dd></div>
+              <div><dt>Requests sent</dt><dd>1,470</dd></div>
+              <div><dt>Virtual users</dt><dd>20</dd></div>
+            </dl>
+            <div class="showcase-links">
+              <a href="https://github.com/Vasanth1602/aws-devops-platform/blob/main/load-testing/results-summary.json" target="_blank" rel="noopener noreferrer">k6 results</a>
+              <a href="https://github.com/Vasanth1602/aws-devops-platform/blob/main/docs/load-testing-report.md" target="_blank" rel="noopener noreferrer">Load-test report</a>
+            </div>
+          </figure>
 
-            <div class="cs-links case-evidence">
-              <a href="https://github.com/Vasanth1602/aws-devops-platform/blob/main/load-testing/results-summary.json" class="btn btn--outline" target="_blank" rel="noopener noreferrer">k6 results</a>
-              <a href="https://github.com/Vasanth1602/aws-devops-platform/blob/main/docs/load-testing-report.md" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Load-test report</a>
-              <a href="https://github.com/Vasanth1602/aws-devops-platform/blob/main/docs/CloudWatch%20Dashboard.png" class="btn btn--outline" target="_blank" rel="noopener noreferrer">CloudWatch dashboard</a>
-              <a href="https://github.com/Vasanth1602/aws-devops-platform" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Repository</a>
+          <figure class="aws-architecture">
+            <figcaption>
+              <span>AWS architecture</span>
+              <a href="assets/aws-architecture.png" data-lightbox="aws-img">Full diagram</a>
+            </figcaption>
+            <img id="aws-img" src="assets/aws-architecture.webp" width="1200" height="800" loading="lazy"
+              alt="Terraform-provisioned AWS architecture showing VPC, EC2, CloudWatch, and CI/CD flow" />
+            <div class="showcase-links">
+              <a href="https://github.com/Vasanth1602/aws-devops-platform/blob/main/docs/CloudWatch%20Dashboard.png" target="_blank" rel="noopener noreferrer">CloudWatch dashboard</a>
+              <a href="https://github.com/Vasanth1602/aws-devops-platform" target="_blank" rel="noopener noreferrer">Repository</a>
             </div>
-          </div>
-          <div class="cs-visual" id="aws-img" role="button" tabindex="0" aria-label="Expand AWS architecture diagram">
-            <img src="assets/aws-architecture.png" width="1536" height="1024"
-              alt="AWS DevOps Platform infrastructure architecture showing VPC, EC2, CloudWatch, and CI/CD flow"
-              loading="lazy" />
-            <div class="cs-visual-caption">AWS infrastructure — Terraform-provisioned stack</div>
-          </div>
+          </figure>
         </div>
         <details class="case-details">
           <summary>Architecture, delivery, and test results</summary>
@@ -581,39 +670,69 @@
       </div>
 
       <div class="case-study" id="project-ml">
-        <div class="case-preview">
-          <div class="case-preview-copy">
-            <div class="cs-header">
-              <span class="cs-number">03</span>
-              <h3 class="cs-title">ML Deployment Platform</h3>
-            </div>
-            <p class="cs-problem">Automated a 13-step deployment from GitHub URL to a running ML application on AWS EC2,
-              with live progress and a health check.</p>
+        <header class="project-heading">
+          <h3>ML Deployment Platform</h3>
+          <p>Automated a 13-step deployment from GitHub URL to a running ML application on AWS EC2, with live
+            progress and a health check.</p>
+        </header>
 
-            <div class="cs-links case-evidence">
-              <a href="https://github.com/Vasanth1602/ML-Deployment-Platform/blob/main/SETUP_GUIDE.md#9-using-the-application" class="btn btn--outline" target="_blank" rel="noopener noreferrer">EC2 setup walkthrough</a>
-              <a href="https://github.com/Vasanth1602/ML-Deployment-Platform/tree/infra/iac-ecs-github-actions/infrastructure" class="btn btn--outline" target="_blank" rel="noopener noreferrer">ECS hosting infrastructure</a>
-              <a href="https://github.com/Vasanth1602/ML-Deployment-Platform" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Repository</a>
+        <div class="ml-showcase">
+          <div class="walkthrough">
+            <h4 class="deployment-stages-title">EC2 deployment workflow</h4>
+            <div class="stage-picker" role="group" aria-label="Deployment stage" hidden>
+              <button type="button" aria-pressed="true" aria-controls="ml-submit">Submit</button>
+              <button type="button" aria-pressed="false" aria-controls="ml-build">Build</button>
+              <button type="button" aria-pressed="false" aria-controls="ml-verify">Verify</button>
+            </div>
+            <div class="stage-notes" aria-live="polite">
+              <div id="ml-submit" data-screen="dashboard">
+                <h5>Start with a GitHub URL</h5>
+                <p>Choose New Deployment and submit the repository URL. Flask validates the request and records the deployment in PostgreSQL.</p>
+              </div>
+              <div id="ml-build" data-screen="progress">
+                <h5>Provision EC2 and build the image</h5>
+                <p>boto3 launches the instance. The platform connects over SSH, installs Docker, and builds the image. Socket.IO streams each step to the progress screen.</p>
+              </div>
+              <div id="ml-verify" data-screen="dashboard">
+                <h5>Check health and return the URL</h5>
+                <p>The platform checks the application before returning its URL. The dashboard shows the application and its running EC2 instance.</p>
+              </div>
             </div>
           </div>
-          <div class="cs-visual" id="ml-deploy-img" role="button" tabindex="0"
-            aria-label="Expand ML Platform deployment view screenshot">
-            <img src="assets/ml-deployment.png" width="1919" height="866"
-              alt="DeployML deployment in progress — live status streaming over Socket.IO" loading="lazy" />
-            <div class="cs-visual-caption">Deployment in progress — real-time status via Socket.IO</div>
+          <div class="walkthrough-screens">
+            <figure class="deployment-preview" id="dashboard">
+              <figcaption>
+                <span>DeployML dashboard</span>
+                <a href="assets/ml-dashboard.png" data-lightbox="ml-dashboard-img">Full screenshot</a>
+              </figcaption>
+              <div class="screen-image">
+                <img id="ml-dashboard-img" src="assets/ml-dashboard.png" width="1919" height="868" loading="lazy"
+                  alt="DeployML dashboard with the New Deployment action, one application, and one running instance" />
+              </div>
+            </figure>
+            <figure class="deployment-preview" id="progress">
+              <figcaption>
+                <span>Deployment in progress</span>
+                <a href="assets/ml-deployment.png" data-lightbox="ml-deploy-img">Full screenshot</a>
+              </figcaption>
+              <div class="screen-image">
+                <img id="ml-deploy-img" src="assets/ml-deployment.png" width="1919" height="866" loading="lazy"
+                  alt="DeployML showing validation, EC2 creation, and Docker installation in progress" />
+              </div>
+            </figure>
           </div>
+        </div>
+
+        <div class="showcase-links deployment-links">
+          <a href="https://github.com/Vasanth1602/ML-Deployment-Platform/blob/main/SETUP_GUIDE.md#9-using-the-application" target="_blank" rel="noopener noreferrer">EC2 setup walkthrough</a>
+          <a href="https://github.com/Vasanth1602/ML-Deployment-Platform/tree/infra/iac-ecs-github-actions/infrastructure" target="_blank" rel="noopener noreferrer">ECS hosting infrastructure</a>
+          <a href="https://github.com/Vasanth1602/ML-Deployment-Platform" target="_blank" rel="noopener noreferrer">Repository</a>
         </div>
         <details class="case-details">
           <summary>Deployment pipeline and hosting architecture</summary>
           <div class="case-details-body">
             <div class="cs-body cs-body--wide">
               <div>
-                <div class="cs-visual" id="ml-img" role="button" tabindex="0"
-                  aria-label="Expand ML Platform dashboard screenshot">
-                  <img src="assets/ml-dashboard.png" width="1919" height="868" loading="lazy"
-                    alt="DeployML dashboard listing applications, deployments, and running instances" />
-                  <div class="cs-visual-caption">DeployML dashboard</div>
-                </div>
                 <div class="cs-tradeoffs">
                   <div class="cs-tradeoffs-label">Optional platform hosting</div>
                   <p>The deployment pipeline provisions EC2 instances for ML applications. A separate Terraform configuration
@@ -717,13 +836,13 @@
   <!-- ═══════════════════════════ EXPERIENCE ════════════════════ -->
   <section id="experience">
     <div class="container">
-      <div class="section-label">// Experience</div>
       <h2 class="section-title">Experience</h2>
 
       <div class="timeline">
 
         <div class="timeline-item">
           <div class="timeline-meta">
+            <h3 class="timeline-role">DevSecOps Intern</h3>
             <div class="timeline-date">Jul 2026 — Sep 2026</div>
             <div class="timeline-company">
               <strong>SecIQ Technologies LLP</strong>
@@ -732,18 +851,11 @@
             </div>
           </div>
           <div class="timeline-content">
-            <div class="timeline-role">DevSecOps Intern</div>
             <ul class="timeline-bullets">
-              <li>Integrated SonarQube and OWASP Dependency-Check into a Jenkins pipeline for a Java/Maven application,
-                automating SAST and SCA, report generation, and SonarQube Quality Gate validation.</li>
-              <li>Performed end-to-end SAST triage using SonarQube across Python, Java, and JavaScript projects —
-                validating True/False Positives, mapping to OWASP Top 10 categories, and writing developer-facing
-                remediation recommendations.</li>
-              <li>Triaged SCA and dependency vulnerabilities using OWASP Dependency-Check and Snyk — analyzing CVEs by
-                CVSS score, affected package versions, and validating findings against NVD, Debian Security Tracker, and
-                Secure Software databases.</li>
-              <li>Performed Trivy-based container image vulnerability triage during client security assessments —
-                distinguishing exploitable CVEs from noise across OS packages and application dependencies.</li>
+              <li>Automated SAST, dependency scans, reports, and SonarQube Quality Gates in Jenkins for a Java/Maven app.</li>
+              <li>Reviewed SonarQube findings in Python, Java, and JavaScript, mapped confirmed issues to the OWASP Top 10, and wrote remediation guidance.</li>
+              <li>Checked dependency findings from Snyk and OWASP Dependency-Check against affected versions, CVSS scores, NVD, Debian Security Tracker, and Secure Software.</li>
+              <li>Used Trivy in client assessments to identify exploitable vulnerabilities in container OS packages and application dependencies.</li>
             </ul>
             <div class="timeline-tools">
               <span class="tag tag--amber">SonarQube</span>
@@ -760,6 +872,7 @@
 
         <div class="timeline-item">
           <div class="timeline-meta">
+            <h3 class="timeline-role">Cloud Computing Intern</h3>
             <div class="timeline-date">Jan 2026 — Apr 2026</div>
             <div class="timeline-company">
               <strong>Codec Technologies Pvt. Ltd.</strong>
@@ -768,13 +881,10 @@
             </div>
           </div>
           <div class="timeline-content">
-            <div class="timeline-role">Cloud Computing Intern</div>
             <ul class="timeline-bullets">
-              <li>Provisioned and configured AWS infrastructure for EC2, S3, and VPC during a three-month internship.</li>
-              <li>Implemented Infrastructure as Code with Terraform and containerization with Docker to automate
-                deployment workflows.</li>
-              <li>Contributed to CI/CD pipeline integration and secure infrastructure practices in a remote team
-                environment.</li>
+              <li>Provisioned EC2, S3, and VPC resources during a three-month AWS internship.</li>
+              <li>Automated deployment workflows with Terraform and Docker.</li>
+              <li>Helped a remote team integrate CI/CD and secure its infrastructure.</li>
             </ul>
             <div class="timeline-tools">
               <span class="tag">AWS EC2</span>
@@ -793,55 +903,66 @@
   <!-- ═══════════════════════════ MORE WORK ═════════════════════ -->
   <section id="more-work">
     <div class="container">
-      <div class="section-label">// Additional Work</div>
       <h2 class="section-title">Additional Work</h2>
 
-      <div class="more-work-grid">
+      <div class="work-directory">
 
-        <div class="more-work-item">
-          <div class="mw-category">Windows · Python · Network Automation</div>
-          <h3 class="mw-title">Wi-Fi IP Switcher</h3>
-          <p class="mw-desc">Automates the network setup I used to change manually when moving between campus Wi-Fi and other networks. It applies a saved static IP profile by SSID, falls back to DHCP, and includes a Windows installer build.</p>
-          <div class="mw-tech">
-            <span class="tag">Python</span>
-            <span class="tag">Windows netsh</span>
-            <span class="tag">Flask</span>
-            <span class="tag">System Tray</span>
+        <article class="work-entry">
+          <header class="work-entry-heading">
+            <h3 class="mw-title">Wi-Fi IP Switcher</h3>
+            <div class="mw-category">Windows · Python · Network Automation</div>
+          </header>
+          <div class="work-entry-details">
+            <p class="mw-desc">Automates the network setup I used to change manually when moving between campus Wi-Fi and other networks. It applies a saved static IP profile by SSID, falls back to DHCP, and includes a Windows installer build.</p>
+            <div class="mw-tech">
+              <span class="tag">Python</span>
+              <span class="tag">Windows netsh</span>
+              <span class="tag">Flask</span>
+              <span class="tag">System Tray</span>
+            </div>
+            <a href="https://github.com/Vasanth1602/wifi_switcher" class="mw-link" target="_blank"
+              rel="noopener noreferrer" id="mw-wifi-switcher">View on GitHub →</a>
           </div>
-          <a href="https://github.com/Vasanth1602/wifi_switcher" class="mw-link" target="_blank"
-            rel="noopener noreferrer" id="mw-wifi-switcher">View on GitHub →</a>
-        </div>
+        </article>
 
-        <div class="more-work-item">
-          <div class="mw-category">AWS · Linux · Distributed Systems</div>
-          <h3 class="mw-title">Distributed Inference on AWS</h3>
-          <p class="mw-desc">Adapted the iii quickstart for two EC2 instances. A public NGINX gateway routes requests to
-            a Python inference worker in a private subnet. Terraform defines the network, and systemd manages the
-            workers. The write-up documents bootstrap issues and CPU cold-start timeouts.</p>
-          <div class="mw-tech">
-            <span class="tag">Terraform</span>
-            <span class="tag">EC2</span>
-            <span class="tag">VPC</span>
-            <span class="tag">Systems Manager</span>
-            <span class="tag">systemd</span>
+        <article class="work-entry">
+          <header class="work-entry-heading">
+            <h3 class="mw-title">Distributed Inference on AWS</h3>
+            <div class="mw-category">AWS · Linux · Distributed Systems</div>
+          </header>
+          <div class="work-entry-details">
+            <p class="mw-desc">Adapted the iii quickstart for two EC2 instances. A public NGINX gateway routes requests to
+              a Python inference worker in a private subnet. Terraform defines the network, and systemd manages the
+              workers. The write-up documents bootstrap issues and CPU cold-start timeouts.</p>
+            <div class="mw-tech">
+              <span class="tag">Terraform</span>
+              <span class="tag">EC2</span>
+              <span class="tag">VPC</span>
+              <span class="tag">Systems Manager</span>
+              <span class="tag">systemd</span>
+            </div>
+            <ul class="lab-links" role="list">
+              <li><a href="https://github.com/Vasanth1602/iii-distributed-inference" class="mw-link" target="_blank" rel="noopener noreferrer">View on GitHub</a></li>
+              <li><a href="https://github.com/Vasanth1602/iii-distributed-inference/blob/main/README.md#deployment-changes-made" class="mw-link" target="_blank" rel="noopener noreferrer">Deployment notes</a></li>
+            </ul>
           </div>
-          <ul class="lab-links" role="list">
-            <li><a href="https://github.com/Vasanth1602/iii-distributed-inference" class="mw-link" target="_blank" rel="noopener noreferrer">View on GitHub</a></li>
-            <li><a href="https://github.com/Vasanth1602/iii-distributed-inference/blob/main/README.md#deployment-changes-made" class="mw-link" target="_blank" rel="noopener noreferrer">Deployment notes</a></li>
-          </ul>
-        </div>
+        </article>
 
-        <div class="more-work-item">
-          <div class="mw-category">Linux · CI/CD · Kubernetes</div>
-          <h3 class="mw-title">DevOps Labs</h3>
-          <p class="mw-desc">Practiced release switching and rollback with NGINX and symlinks, branch-aware testing and
-            merging in Jenkins, and running a static site on a local Kubernetes cluster.</p>
-          <ul class="lab-links" role="list">
-            <li><a href="https://github.com/Vasanth1602/DevopsTasks/tree/main/Zero-Downtime%20App%20Deployment%20Using%20Symlinks%20%26%20Nginx%20(DevOps%20File%20System%20Task)" class="mw-link" target="_blank" rel="noopener noreferrer">NGINX deployment and rollback</a></li>
-            <li><a href="https://github.com/Vasanth1602/jenkins_workflow/blob/main/Jenkinsfile" class="mw-link" target="_blank" rel="noopener noreferrer">Jenkins pipeline demo</a></li>
-            <li><a href="https://github.com/Vasanth1602/DevopsTasks/tree/main/Deploying%20a%20Static%20Page%20in%20Kubernetes" class="mw-link" target="_blank" rel="noopener noreferrer">Static Kubernetes deployment</a></li>
-          </ul>
-        </div>
+        <article class="work-entry">
+          <header class="work-entry-heading">
+            <h3 class="mw-title">DevOps Labs</h3>
+            <div class="mw-category">Linux · CI/CD · Kubernetes</div>
+          </header>
+          <div class="work-entry-details">
+            <p class="mw-desc">Practiced release switching and rollback with NGINX and symlinks, branch-aware testing and
+              merging in Jenkins, and running a static site on a local Kubernetes cluster.</p>
+            <ul class="lab-links" role="list">
+              <li><a href="https://github.com/Vasanth1602/DevopsTasks/tree/main/Zero-Downtime%20App%20Deployment%20Using%20Symlinks%20%26%20Nginx%20(DevOps%20File%20System%20Task)" class="mw-link" target="_blank" rel="noopener noreferrer">NGINX deployment and rollback</a></li>
+              <li><a href="https://github.com/Vasanth1602/jenkins_workflow/blob/main/Jenkinsfile" class="mw-link" target="_blank" rel="noopener noreferrer">Jenkins pipeline demo</a></li>
+              <li><a href="https://github.com/Vasanth1602/DevopsTasks/tree/main/Deploying%20a%20Static%20Page%20in%20Kubernetes" class="mw-link" target="_blank" rel="noopener noreferrer">Static Kubernetes deployment</a></li>
+            </ul>
+          </div>
+        </article>
 
       </div>
     </div>
@@ -850,69 +971,69 @@
   <!-- ═══════════════════════════ STACK ═════════════════════════ -->
   <section id="stack">
     <div class="container">
-      <div class="section-label">// Technical Stack</div>
       <h2 class="section-title">Engineering Skills</h2>
 
-      <div class="stack-table">
-        <div class="stack-row">
-          <span class="stack-category">AWS &amp; Terraform</span>
-          <div class="stack-items">
-            <span class="tag">EC2</span>
-            <span class="tag">VPC &amp; IAM</span>
-            <span class="tag">S3</span>
-            <span class="tag">Terraform modules</span>
-            <span class="tag">ECS hosting design</span>
-            <a href="https://github.com/Vasanth1602/aws-devops-platform/tree/main/terraform" class="mw-link" target="_blank" rel="noopener noreferrer">Terraform example</a>
-          </div>
-        </div>
-        <div class="stack-row">
-          <span class="stack-category">Containers</span>
-          <div class="stack-items">
-            <span class="tag">Docker &amp; Compose</span>
-            <span class="tag">Multi-stage builds</span>
-            <span class="tag">Kubernetes fundamentals</span>
-            <a href="https://github.com/Vasanth1602/votesecure-devops-journey/blob/main/docs/phase-01-docker.md" class="mw-link" target="_blank" rel="noopener noreferrer">Containerization example</a>
-          </div>
-        </div>
-        <div class="stack-row">
-          <span class="stack-category">CI/CD</span>
-          <div class="stack-items">
-            <span class="tag">GitHub Actions</span>
-            <span class="tag">Jenkins &amp; Groovy</span>
-            <span class="tag">Image publishing</span>
-            <span class="tag">Smoke &amp; health checks</span>
-            <a href="https://github.com/Vasanth1602/aws-devops-platform/blob/main/.github/workflows/deploy.yml" class="mw-link" target="_blank" rel="noopener noreferrer">Deployment workflow</a>
-          </div>
-        </div>
-        <div class="stack-row">
-          <span class="stack-category">Monitoring &amp; reliability</span>
-          <div class="stack-items">
-            <span class="tag">CloudWatch alarms &amp; logs</span>
-            <span class="tag">k6 load testing</span>
-            <span class="tag">Incident analysis</span>
-            <a href="https://github.com/Vasanth1602/votesecure-devops-journey/tree/main/docs/incidents" class="mw-link" target="_blank" rel="noopener noreferrer">Incident write-ups</a>
-          </div>
-        </div>
-        <div class="stack-row">
-          <span class="stack-category">Systems &amp; automation</span>
-          <div class="stack-items">
-            <span class="tag">Linux &amp; systemd</span>
-            <span class="tag">Python &amp; Bash</span>
-            <span class="tag">NGINX</span>
-            <span class="tag">boto3</span>
-            <a href="https://github.com/Vasanth1602/iii-distributed-inference/tree/main/systemd" class="mw-link" target="_blank" rel="noopener noreferrer">Linux service configuration</a>
-          </div>
-        </div>
-        <div class="stack-row">
-          <span class="stack-category">DevSecOps</span>
-          <div class="stack-items">
-            <span class="tag">SAST &amp; SCA</span>
-            <span class="tag">SonarQube</span>
-            <span class="tag">CVE triage</span>
-            <span class="tag">Trivy &amp; Checkov</span>
-            <a href="https://github.com/Vasanth1602/aws-devops-platform/blob/main/Jenkinsfile" class="mw-link" target="_blank" rel="noopener noreferrer">IaC scan workflow</a>
-          </div>
-        </div>
+      <!-- Technology marks from Simple Icons v13 (CC0). -->
+      <div class="skill-matrix">
+        <article class="skill-group">
+          <h3><img src="assets/linux.svg" width="24" height="24" alt="" loading="lazy">Linux &amp; automation</h3>
+          <ul class="skill-list" role="list">
+            <li>systemd</li>
+            <li>Bash &amp; Python</li>
+            <li>NGINX</li>
+            <li>boto3</li>
+          </ul>
+          <a href="https://github.com/Vasanth1602/iii-distributed-inference/tree/main/systemd" class="mw-link" target="_blank" rel="noopener noreferrer">Linux service configuration</a>
+        </article>
+        <article class="skill-group">
+          <h3><img src="assets/terraform.svg" width="24" height="24" alt="" loading="lazy">AWS &amp; Terraform</h3>
+          <ul class="skill-list" role="list">
+            <li>EC2</li>
+            <li>VPC &amp; IAM</li>
+            <li>S3</li>
+            <li>Terraform modules</li>
+            <li>ECS hosting design</li>
+          </ul>
+          <a href="https://github.com/Vasanth1602/aws-devops-platform/tree/main/terraform" class="mw-link" target="_blank" rel="noopener noreferrer">Terraform example</a>
+        </article>
+        <article class="skill-group">
+          <h3><img src="assets/docker.svg" width="24" height="24" alt="" loading="lazy">Containers</h3>
+          <ul class="skill-list" role="list">
+            <li>Docker &amp; Compose</li>
+            <li>Multi-stage builds</li>
+            <li>Kubernetes fundamentals</li>
+          </ul>
+          <a href="https://github.com/Vasanth1602/votesecure-devops-journey/blob/main/docs/phase-01-docker.md" class="mw-link" target="_blank" rel="noopener noreferrer">Containerization example</a>
+        </article>
+        <article class="skill-group">
+          <h3><img src="assets/githubactions.svg" width="24" height="24" alt="" loading="lazy">CI/CD</h3>
+          <ul class="skill-list" role="list">
+            <li>GitHub Actions</li>
+            <li>Jenkins &amp; Groovy</li>
+            <li>Image publishing</li>
+            <li>Smoke &amp; health checks</li>
+          </ul>
+          <a href="https://github.com/Vasanth1602/aws-devops-platform/blob/main/.github/workflows/deploy.yml" class="mw-link" target="_blank" rel="noopener noreferrer">Deployment workflow</a>
+        </article>
+        <article class="skill-group">
+          <h3><img src="assets/k6.svg" width="24" height="24" alt="" loading="lazy">Monitoring &amp; reliability</h3>
+          <ul class="skill-list" role="list">
+            <li>CloudWatch alarms &amp; logs</li>
+            <li>k6 load testing</li>
+            <li>Incident analysis</li>
+          </ul>
+          <a href="https://github.com/Vasanth1602/votesecure-devops-journey/tree/main/docs/incidents" class="mw-link" target="_blank" rel="noopener noreferrer">Incident write-ups</a>
+        </article>
+        <article class="skill-group">
+          <h3><img src="assets/sonarqube.svg" width="24" height="24" alt="" loading="lazy">DevSecOps</h3>
+          <ul class="skill-list" role="list">
+            <li>SAST &amp; SCA</li>
+            <li>SonarQube</li>
+            <li>CVE triage</li>
+            <li>Trivy &amp; Checkov</li>
+          </ul>
+          <a href="https://github.com/Vasanth1602/aws-devops-platform/blob/main/Jenkinsfile" class="mw-link" target="_blank" rel="noopener noreferrer">IaC scan workflow</a>
+        </article>
       </div>
     </div>
   </section>
@@ -920,37 +1041,38 @@
   <!-- ═══════════════════════════ EDUCATION ════════════════════ -->
   <section id="education">
     <div class="container">
-      <div class="section-label">// Education</div>
       <h2 class="section-title">Education &amp; Certifications</h2>
 
-      <div class="edu-grid">
-        <div class="edu-item">
-          <div class="edu-degree">Master of Science (M.Sc.)</div>
-          <div class="edu-field">Data Science</div>
-          <div class="edu-school">Periyar University · Salem, Tamil Nadu</div>
-          <div class="edu-meta">
-            <span class="edu-date">Aug 2024 – Apr 2026</span>
-            <span class="edu-cgpa">8.16 / 10</span>
+      <div class="education-layout">
+        <div class="edu-grid">
+          <div class="edu-item">
+            <div class="edu-degree">Master of Science (M.Sc.)</div>
+            <div class="edu-field">Data Science</div>
+            <div class="edu-school">Periyar University · Salem, Tamil Nadu</div>
+            <div class="edu-meta">
+              <span class="edu-date">Aug 2024 – Apr 2026</span>
+              <span class="edu-cgpa">8.16 / 10</span>
+            </div>
+          </div>
+          <div class="edu-item">
+            <div class="edu-degree">Bachelor of Science (B.Sc.)</div>
+            <div class="edu-field">Statistics</div>
+            <div class="edu-school">Presidency College (Autonomous), University of Madras · Chennai</div>
+            <div class="edu-meta">
+              <span class="edu-date">Jun 2021 – Apr 2024</span>
+              <span class="edu-cgpa">8.47 / 10</span>
+            </div>
           </div>
         </div>
-        <div class="edu-item">
-          <div class="edu-degree">Bachelor of Science (B.Sc.)</div>
-          <div class="edu-field">Statistics</div>
-          <div class="edu-school">Presidency College (Autonomous), University of Madras · Chennai</div>
-          <div class="edu-meta">
-            <span class="edu-date">Jun 2021 – Apr 2024</span>
-            <span class="edu-cgpa">8.47 / 10</span>
-          </div>
-        </div>
-      </div>
 
-      <div class="cert-row">
-        <div>
-          <div class="cert-name">Continuous Integration and Continuous Delivery (CI/CD)</div>
-          <div class="cert-issuer">IBM · Coursera · Completed March 2026</div>
+        <div class="cert-row">
+          <div>
+            <div class="cert-name">Continuous Integration and Continuous Delivery (CI/CD)</div>
+            <div class="cert-issuer">IBM · Coursera · Completed March 2026</div>
+          </div>
+          <a href="https://coursera.org/verify/H2U29QTASICQ" class="cert-verify" id="cert-verify" target="_blank"
+            rel="noopener noreferrer">✓ Verify</a>
         </div>
-        <a href="https://coursera.org/verify/H2U29QTASICQ" class="cert-verify" id="cert-verify" target="_blank"
-          rel="noopener noreferrer">✓ Verify</a>
       </div>
     </div>
   </section>
@@ -958,19 +1080,21 @@
   <!-- ═══════════════════════════ CONTACT ══════════════════════ -->
   <section id="contact">
     <div class="container">
-      <div class="section-label">// Contact</div>
-      <h2 class="section-title">Let's Talk</h2>
-
       <div class="contact-layout">
         <div class="contact-info">
+          <h2 class="section-title">Get in <span>touch.</span></h2>
           <p class="contact-tagline">
             Open to DevOps and Cloud engineering roles.
           </p>
 
+          <div class="contact-actions">
+            <a href="mailto:a.vasanth1602@gmail.com" class="btn btn--primary">Email me <span aria-hidden="true">↗</span></a>
+            <a href="assets/Vasanth_A_DevOps_Resume.pdf" class="btn btn--outline" download>Résumé <span aria-hidden="true">↓</span></a>
+          </div>
           <div class="contact-links">
             <a href="mailto:a.vasanth1602@gmail.com" class="contact-link-item" id="contact-email" data-copy-email>
-              <span class="contact-link-label">Email</span>
-              <span class="contact-link-value">a.vasanth1602@gmail.com</span>
+              <span class="contact-link-label">Copy email</span>
+              <span class="contact-link-value" aria-live="polite">a.vasanth1602@gmail.com</span>
             </a>
             <a href="https://github.com/Vasanth1602" class="contact-link-item" id="contact-github" target="_blank"
               rel="noopener noreferrer">
@@ -1032,7 +1156,7 @@
     <img alt="" id="lightbox-img" />
   </dialog>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=studio-3"></script>
 </body>
 
 </html>
